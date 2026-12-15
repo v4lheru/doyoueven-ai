@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-labelledby="title desc">
+  <title id="title">Syntunia circuit S mark</title>
+  <desc id="desc">A continuous orange-to-copper circuit trace forming an S with two terminal circles.</desc>
+  <defs>
+    <linearGradient id="syntunia-gradient" x1="690" y1="130" x2="180" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E67E22" stop-opacity="1"/>
+      <stop offset="1" stop-color="#C75E17" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <path d="M 616 212 L 468 122 Q 440 105 412 122 L 250 215 Q 225 230 225 259 L 225 345 Q 225 374 250 390 L 418 500 Q 444 517 470 501 L 500 483 Q 540 459 515 423 L 365 327 Q 340 291 380 267 L 410 249 Q 436 233 462 250 L 630 360 Q 655 376 655 405 L 655 491 Q 655 520 630 535 L 468 628 Q 440 645 412 628 L 264 538" fill="none" stroke="url(#syntunia-gradient)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="646" cy="230" r="23" fill="none" stroke="#E67E22" stroke-width="17"/>
+  <circle cx="234" cy="520" r="23" fill="none" stroke="#C75E17" stroke-width="17"/>
+</svg>

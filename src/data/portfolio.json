@@ -1,0 +1,209 @@
+[
+  {
+    "id": "renewals",
+    "title": "Churn early warning",
+    "category": "Applied AI",
+    "headline": "Can you see churn before the cancellation email?",
+    "summary": "Replay past renewals with the outcome hidden. Move the cutoff to see which signals were actually available.",
+    "story": "A customer who has already asked to cancel is an easy prediction. Including that message makes a model look more useful than it would have been a month earlier.",
+    "build": "The backtest reconstructs each account at a historical cutoff in an isolated database. It runs the production scoring logic against that snapshot and compares the prediction with the withheld outcome. A second pass masks explicit cancellation language, separating early warnings from cancellations already in progress.",
+    "value": "Customer success leads can compare conversation history, product usage and blended scores before choosing which accounts deserve a call.",
+    "tools": [
+      "Python",
+      "PostgreSQL",
+      "Model evaluation"
+    ],
+    "form": "Connect",
+    "metaphor": "The knot connects product usage, emails and calls in one account history. Follow the signal to see how we spot churn risk."
+  },
+  {
+    "id": "feedback",
+    "title": "Customer feedback intelligence",
+    "category": "Automation",
+    "headline": "Which customer comments support this claim?",
+    "summary": "Trace a monthly product report back to its source messages and catch a conclusion the evidence doesn’t support.",
+    "story": "A convincing summary can turn a handful of complaints into a supposed trend. Product teams need a way to check the original language before changing their roadmap.",
+    "build": "A scheduled workflow cleans feedback from multiple channels, groups themes and compares them with the prior month. A separate model challenges the draft and checks attributed quotes. Weak drafts return for revision, with a limit on retries.",
+    "value": "The finished document puts each trend next to its supporting comments. Reviewers can follow a disputed claim back to the conversation that prompted it.",
+    "tools": [
+      "n8n",
+      "Claude",
+      "Google Docs",
+      "Evaluation"
+    ],
+    "form": "Refine",
+    "metaphor": "The twisting ribbon changes shape while staying continuous. A raw message becomes a finding, with a link all the way back to its source."
+  },
+  {
+    "id": "repacted",
+    "title": "rePACTed",
+    "category": "Developer tools",
+    "headline": "How do you keep a team of coding agents in sync?",
+    "summary": "An open-source Claude Code plugin that lets a lead agent plan work, delegate to specialists and check their results. You decide when to merge.",
+    "story": "Uroš Pešić maintains rePACTed, an independent fork of PACT from Synaptic Labs. PACT introduced the lead and specialist roles and four phases of work — Prepare, Architect, Code and Test.",
+    "build": "The lead can assign a small fix to one specialist or bring several together for a feature. Each specialist restates the brief before starting. Git worktrees keep parallel changes separate. rePACTed saves tasks, decisions and corrections in the project so the next session can pick up where the last one stopped.",
+    "value": "The lead can inspect the changes, test runs and open questions for each task. By default, a fix or new feature needs a recorded failure followed by a passing run on the current code. You still judge whether the tests cover the right behavior and whether to merge.",
+    "tools": [
+      "Claude Code",
+      "Multi-agent orchestration",
+      "Python",
+      "Git worktrees"
+    ],
+    "form": "Verify",
+    "metaphor": "The loop follows a task from the lead to a specialist and back for review. If the code changes after testing, the lead can send it around again.",
+    "url": "https://github.com/v4lheru/repacted-plugin"
+  },
+  {
+    "id": "memory",
+    "title": "Obsidian knowledge pipeline",
+    "category": "Developer tools",
+    "headline": "What happens to the reasoning after a coding session ends?",
+    "summary": "Bring decisions from earlier coding sessions into the next one through a local, linked wiki.",
+    "story": "The reason for a design choice often lives in a transcript that no one will read again. A new session can spend hours rediscovering it.",
+    "build": "The local pipeline reads session transcripts and agent memory, scrubs credentials and filters low-value entries. It clusters findings by subject and writes linked Markdown pages into Obsidian. A SQLite cache tracks what has already been processed.",
+    "value": "Future sessions can consult the accumulated decisions. Incremental runs skip old material so a growing archive doesn’t require a full rebuild.",
+    "tools": [
+      "Obsidian",
+      "SQLite",
+      "Markdown",
+      "Claude Code"
+    ],
+    "url": "https://github.com/v4lheru/obsidian-kb-pipeline"
+  },
+  {
+    "id": "catalog",
+    "title": "Product catalog reconciliation",
+    "category": "Data systems",
+    "headline": "Is that a new product, or did its identifier change?",
+    "summary": "Match records across billing, sales and product systems as plans change names and split into tiers.",
+    "story": "One product can have three identifiers. A simple join can silently duplicate a record when a sales key changes or a new price tier appears.",
+    "build": "The reconciliation engine preserves row identity across updates, tracks field-level changes and flags ambiguous matches. Tests cover records that disappear, reappear, split into tiers or compete for the same match.",
+    "value": "Operations teams can investigate a specific change and see which system supplied it. Conflicting candidates stay separate until the match is clear.",
+    "tools": [
+      "TypeScript",
+      "PostgreSQL",
+      "Next.js"
+    ]
+  },
+  {
+    "id": "syntunia",
+    "title": "Syntunia",
+    "category": "Applied AI",
+    "headline": "How can a team test a model on its own expertise?",
+    "summary": "A venture bringing synthetic data, fine-tuning and evaluation together for private, domain-specific models.",
+    "story": "Teams need to understand how a model learned their terminology and whether a training change actually helped.",
+    "build": "Syntunia is in development. Founder and lead engineer Joseph Rosenbaum built the underlying technology. DYE founder Uroš Pešić is co-founder and technical lead, working on integrations and the product experience.",
+    "value": "The goal is a traceable path from a training example to the evaluation of a private model, so teams can inspect the work behind each version.",
+    "tools": [
+      "Synthetic data",
+      "Fine-tuning",
+      "Evaluation"
+    ],
+    "url": "https://syntunia.com/"
+  },
+  {
+    "id": "cash-matching",
+    "title": "Payment matching analysis",
+    "category": "Data systems",
+    "headline": "When is a matching rule too broad?",
+    "summary": "Find recurring patterns in unmatched payments and check proposed rules against existing ones.",
+    "story": "A loose rule can match more payments while assigning some of them to the wrong records. Finance teams need to understand those collisions before a rule goes live.",
+    "build": "Analysis scripts grouped unmatched transactions by recurring references and compared those patterns with the existing rule set. The review prioritized specific conditions ahead of broad fallbacks.",
+    "value": "The deliverable was a set of candidate rules and an implementation plan for the finance team to review and test before rollout.",
+    "tools": [
+      "Python",
+      "Pattern analysis",
+      "Reconciliation"
+    ]
+  },
+  {
+    "id": "invoice",
+    "title": "Invoice intake and review",
+    "category": "Automation",
+    "headline": "What if the paperwork arrives a day late?",
+    "summary": "An intake system keeps a request open across a gap between a form and its attachments.",
+    "story": "A finance team often receives a request before the supporting files arrive. Treating each event as a new job can leave duplicate or incomplete records.",
+    "build": "Each request has a history. Later documents join the open case, and ambiguous matches go to a reviewer before anything is filed.",
+    "value": "The team sees which requests are waiting, which are ready and which need a decision. Nobody has to start the same request twice.",
+    "tools": [
+      "n8n",
+      "Document processing",
+      "ERP integration"
+    ]
+  },
+  {
+    "id": "search",
+    "title": "Document search with citations",
+    "category": "Applied AI",
+    "headline": "Can the team check an answer without leaving the conversation?",
+    "summary": "A retrieval system answers questions in a shared workspace and points back to the pages that support the answer.",
+    "story": "A sales team had hundreds of documents. Keyword search often missed the right passage when a colleague phrased a question differently.",
+    "build": "A retrieval-augmented generation (RAG) pipeline indexes source passages and links answers to them. When a document changes, its old passages are replaced.",
+    "value": "The service handled over 4,500 questions in a 144-day observation period. Linked sources let people check what the answer rests on.",
+    "tools": [
+      "n8n",
+      "Vector search",
+      "RAG"
+    ]
+  },
+  {
+    "id": "controls",
+    "title": "Financial controls reconciliation",
+    "category": "Data systems",
+    "headline": "Which changes need a second look before close?",
+    "summary": "A monthly control compares billing changes with the records authorizing them.",
+    "story": "A technically correct change can still be missing its approval. Reviewers needed to find those cases in a large billing export.",
+    "build": "The system compares the evidence for each change, keeps the uncertain cases separate and produces a repeatable review file.",
+    "value": "A measured run checked more than 34,000 rows in under two minutes. Finance can spend its review time on exceptions.",
+    "tools": [
+      "Python",
+      "Reconciliation",
+      "Evaluation"
+    ]
+  },
+  {
+    "id": "media",
+    "title": "Media research platform",
+    "category": "Applications",
+    "headline": "Which outlets have covered this story before?",
+    "summary": "An editorial research workspace connects evidence of prior coverage with new outreach opportunities.",
+    "story": "Multiple campaign teams were maintaining overlapping lists. It was hard to tell why someone belonged on a list or which team had contacted them.",
+    "build": "A shared search index connects past coverage to publications and campaigns. Background research jobs run within each client workspace and keep usage attributable to the right account.",
+    "value": "A production deployment supported more than 25 client accounts. Teams can reuse research and keep their campaign work separate.",
+    "tools": [
+      "TypeScript",
+      "PostgreSQL",
+      "Background jobs"
+    ]
+  },
+  {
+    "id": "support",
+    "title": "Service desk triage",
+    "category": "Automation",
+    "headline": "Is that a new incident or a follow-up?",
+    "summary": "A support assistant distinguishes requests from the conversation around them.",
+    "story": "A short reply like “still broken” is meaningful inside a thread. Without the earlier messages, it can look like a separate issue.",
+    "build": "The assistant considers the conversation before routing the request. It carries context forward for the person handling the case.",
+    "value": "Two support desks can receive new issues and updates through the same channels people already use.",
+    "tools": [
+      "n8n",
+      "Conversational AI",
+      "Ticketing"
+    ]
+  },
+  {
+    "id": "monitoring",
+    "title": "Ad account monitoring",
+    "category": "Applications",
+    "headline": "Which accounts need attention this morning?",
+    "summary": "A monitoring platform keeps a record of changes across paid search accounts and brings exceptions to the account team.",
+    "story": "A manager can check a dashboard every morning and still miss an important change in the afternoon.",
+    "build": "A scheduled service reviews account activity, compares it with prior observations and sends a short alert with the relevant context.",
+    "value": "The service recorded more than 49,000 observations. Managers can review the history behind an alert before deciding whether to act.",
+    "tools": [
+      "Google Ads API",
+      "PostgreSQL",
+      "Monitoring"
+    ]
+  }
+]

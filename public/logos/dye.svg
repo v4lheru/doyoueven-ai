@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="418" height="150" viewBox="0 0 418 150" role="img" aria-label="DYE"><title>DYE angular wordmark</title><defs><linearGradient id="button-blue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4168FF"/><stop offset="100%" stop-color="#7474E5"/></linearGradient></defs><g fill="url(#button-blue)"><path d="M26 12.5H87.5C126.5 12.5 154.3 38.6 154.3 73.9C154.3 109.1 127.4 135.6 87.6 135.6H26V46.8L62.4 78.7V104.5H86.9C106.1 104.5 118.5 91.8 118.5 74.5C118.5 57.1 106.3 44.5 86.5 44.5H26Z"/>
+<path d="M139.7 12.8H184.9L228.8 77.4V135.6H189.1V80.5Z"/>
+<path d="M240.5 12.8H284.7L235.3 73.4L215.1 44.7Z"/>
+<path d="M285.7 12.8H400.2V44.3H285.7Z"/>
+<path d="M285.7 46.2L311.2 59.8H380.3V92.5H320.4V105.5H399.1V135.6H285.7Z"/></g></svg>

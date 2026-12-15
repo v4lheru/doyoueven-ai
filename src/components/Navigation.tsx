@@ -1,134 +1,132 @@
-import { useState, useEffect } from 'react';
-import { Menu, X, Sparkles } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import logo from '@/assets/brand/dye-wordmark-cobalt.svg';
+
+import { calendar, featured, services, studio } from '@/data/links';
+
+export function Brand() {
+  return (
+    <Link to="/" className="brand" aria-label="doyoueven.ai home">
+      <img src={logo} alt="DYE" width="418" height="150" />
+      <span />
+    </Link>
+  );
+}
 
 export default function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+  const [mobile, setMobile] = useState(false);
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const nav = useRef<HTMLElement>(null);
+  const firstMenu = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLButtonElement>(null);
+  const location = useLocation();
+  function close() {
+    setExpanded(null);
+    setMobile(false);
+  }
+  const useScrollEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+  useScrollEffect(() => {
+    close();
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location]);
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMobileMenuOpen(false);
+    if (mobile) firstMenu.current?.focus({ preventScroll: true });
+  }, [mobile]);
+  useEffect(() => {
+    function outside(e: Event) {
+      if (!nav.current?.contains(e.target as Node)) close();
     }
-  };
-
-  return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-[#0A0E27]/95 backdrop-blur-xl shadow-lg border-b border-[#00D9FF]/20' 
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <button
-            onClick={() => scrollToSection('hero')}
-            className="group flex items-center space-x-3 hover:opacity-80 transition-opacity"
-          >
-            <img
-              src="/logo-with-text.png"
-              alt="DoYouEven.AI Logo"
-              className="h-10 w-auto object-contain"
-            />
-          </button>
-
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => scrollToSection('services')}
-              className="text-white hover:text-[#00D9FF] transition-colors relative group font-medium"
-            >
-              Services
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#00D9FF] to-[#3B82F6] group-hover:w-full transition-all duration-300"></span>
-            </button>
-            <button
-              onClick={() => scrollToSection('tech-stack')}
-              className="text-white hover:text-[#00D9FF] transition-colors relative group font-medium"
-            >
-              Tech Stack
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#00D9FF] to-[#3B82F6] group-hover:w-full transition-all duration-300"></span>
-            </button>
-            <button
-              onClick={() => scrollToSection('about')}
-              className="text-white hover:text-[#00D9FF] transition-colors relative group font-medium"
-            >
-              About
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#00D9FF] to-[#3B82F6] group-hover:w-full transition-all duration-300"></span>
-            </button>
-            <Button
-              asChild
-              className="bg-gradient-to-r from-[#00D9FF] to-[#3B82F6] text-white hover:shadow-lg hover:shadow-[#00D9FF]/50 hover:scale-105 transition-all duration-300 font-bold"
-            >
-              <a
-                href="https://calendar.app.google/QHYhkQFQPLpQ7USr8"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Book 30 Min
-              </a>
-            </Button>
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+    };
+  }, []);
+  function dropdown(name: string, links: string[][]) {
+    const open = expanded === name;
+    const active = links.some(
+      ([, url]) => location.pathname === url || location.pathname.startsWith(url + '/'),
+    );
+    return (
+      <div
+        className="nav-services"
+        onBlur={(e) => {
+          // Don't collapse the mobile list between a pointer press and its click.
+          if (!mobile && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setExpanded(null);
+        }}
+      >
+        <button
+          ref={name === 'Services' ? firstMenu : undefined}
+          aria-expanded={open}
+          className={active ? 'active' : ''}
+          onClick={() => setExpanded(open ? null : name)}
+        >
+          {name} <ChevronDown size={15} />
+        </button>
+        {open && (
+          <div className="dropdown">
+            {links.map(([label, url]) => (
+              <NavLink key={url} to={url} onClick={close}>
+                {label}
+                <ArrowUpRight size={15} />
+              </NavLink>
+            ))}
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-white p-2 hover:bg-[#00D9FF]/10 rounded-lg transition-colors"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
+        )}
       </div>
-
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden bg-[#0A0E27]/98 backdrop-blur-xl border-t border-[#00D9FF]/20 shadow-2xl">
-          <div className="px-6 py-6 space-y-4">
-            <button
-              onClick={() => scrollToSection('services')}
-              className="block w-full text-left text-white hover:text-[#00D9FF] hover:bg-[#00D9FF]/10 transition-all py-3 px-4 rounded-lg font-medium"
-            >
-              Services
-            </button>
-            <button
-              onClick={() => scrollToSection('tech-stack')}
-              className="block w-full text-left text-white hover:text-[#00D9FF] hover:bg-[#00D9FF]/10 transition-all py-3 px-4 rounded-lg font-medium"
-            >
-              Tech Stack
-            </button>
-            <button
-              onClick={() => scrollToSection('about')}
-              className="block w-full text-left text-white hover:text-[#00D9FF] hover:bg-[#00D9FF]/10 transition-all py-3 px-4 rounded-lg font-medium"
-            >
-              About
-            </button>
-            <Button
-              asChild
-              className="w-full bg-gradient-to-r from-[#00D9FF] to-[#3B82F6] text-white hover:shadow-lg hover:shadow-[#00D9FF]/50 transition-all duration-300 font-bold"
-              size="lg"
-            >
-              <a
-                href="https://calendar.app.google/QHYhkQFQPLpQ7USr8"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Book 30 Min
-              </a>
-            </Button>
-          </div>
+    );
+  }
+  return (
+    <header className="site-header">
+      <nav
+        className="shell"
+        aria-label="Main"
+        ref={nav}
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape') return;
+          if (expanded) {
+            setExpanded(null);
+            nav.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus();
+          } else if (mobile) {
+            close();
+            menu.current?.focus();
+          }
+        }}
+      >
+        <Brand />
+        <div id="navigation" className={'nav-links' + (mobile ? ' show' : '')}>
+          {dropdown('Services', services)}
+          {featured.map(([label, url]) => (
+            <NavLink key={url} to={url} onClick={close}>
+              {label}
+            </NavLink>
+          ))}
+          {dropdown('Studio', studio)}
+          <NavLink to="/contact" onClick={close}>
+            Contact
+          </NavLink>
         </div>
-      )}
-    </nav>
+        <a className="action dark" href={calendar} target="_blank" rel="noopener noreferrer">
+          Book a call <ArrowUpRight size={17} />
+        </a>
+        <button
+          ref={menu}
+          className="hamburger"
+          aria-label="Toggle navigation"
+          aria-controls="navigation"
+          aria-expanded={mobile}
+          onClick={() => {
+            setMobile(!mobile);
+            setExpanded(null);
+          }}
+        >
+          {mobile ? <X /> : <Menu />}
+        </button>
+      </nav>
+    </header>
   );
 }

@@ -1,233 +1,158 @@
-import {
-  Workflow,
-  Database,
-  Cloud,
-  MessageCircle,
-  CheckCircle,
-  Zap,
-  GitBranch,
-  BarChart3,
-  Sparkles,
-} from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { motion } from 'framer-motion';
+import { Sparkles, Brain, Database, Code2, Cloud, Workflow } from 'lucide-react';
+
+// Import tool logos
+import n8nLogo from '@/assets/logos/n8n.png';
+import zapierLogo from '@/assets/logos/zapier.png';
+import supabaseLogo from '@/assets/logos/supabase.png';
+import salesforceLogo from '@/assets/logos/salesforce.png';
+import hubspotLogo from '@/assets/logos/hubspot.svg';
+import slackLogo from '@/assets/logos/slack.svg';
+import clickupLogo from '@/assets/logos/clickup.png';
+import airtableLogo from '@/assets/logos/airtable.svg';
+import mondayLogo from '@/assets/logos/monday.png';
+import notionLogo from '@/assets/logos/notion.svg';
+import linkedinLogo from '@/assets/logos/linkedin.svg';
+import apifyLogo from '@/assets/logos/apify.png';
+
+const tools = [
+  { name: 'n8n', logo: n8nLogo, category: 'automation' },
+  { name: 'Zapier', logo: zapierLogo, category: 'automation' },
+  { name: 'Supabase', logo: supabaseLogo, category: 'database' },
+  { name: 'Salesforce', logo: salesforceLogo, category: 'crm' },
+  { name: 'HubSpot', logo: hubspotLogo, category: 'crm' },
+  { name: 'Slack', logo: slackLogo, category: 'communication' },
+  { name: 'ClickUp', logo: clickupLogo, category: 'productivity' },
+  { name: 'Airtable', logo: airtableLogo, category: 'database' },
+  { name: 'Monday', logo: mondayLogo, category: 'productivity' },
+  { name: 'Notion', logo: notionLogo, category: 'productivity' },
+  { name: 'LinkedIn', logo: linkedinLogo, category: 'communication' },
+  { name: 'Apify', logo: apifyLogo, category: 'automation' },
+];
+
+const categories = [
+  { name: 'Automation', icon: Workflow, color: 'text-emerald' },
+  { name: 'AI & ML', icon: Brain, color: 'text-violet' },
+  { name: 'Databases', icon: Database, color: 'text-cyan' },
+  { name: 'APIs', icon: Code2, color: 'text-blue' },
+  { name: 'Cloud', icon: Cloud, color: 'text-indigo' },
+];
+
+const tripleTools = [...tools, ...tools, ...tools];
 
 export default function TechStack() {
-  const categories = [
-    {
-      title: 'Automation & Workflows',
-      icon: Workflow,
-      color: 'from-[#00D9FF]',
-      iconBg: 'bg-[#00D9FF]/20',
-      iconColor: 'text-[#00D9FF]',
-      borderColor: 'border-[#00D9FF]/30',
-      platforms: ['n8n', 'Zapier', 'Make (Integromat)', 'Apify'],
-      description: 'End-to-end workflow orchestration and automation',
-    },
-    {
-      title: 'Databases & Backend',
-      icon: Database,
-      color: 'from-[#3B82F6]',
-      iconBg: 'bg-[#3B82F6]/20',
-      iconColor: 'text-[#3B82F6]',
-      borderColor: 'border-[#3B82F6]/30',
-      platforms: ['Supabase', 'PostgreSQL', 'Airtable'],
-      description: 'Data architecture and API layer management',
-    },
-    {
-      title: 'CRM & Sales',
-      icon: CheckCircle,
-      color: 'from-[#00D9FF]',
-      iconBg: 'bg-[#00D9FF]/20',
-      iconColor: 'text-[#00D9FF]',
-      borderColor: 'border-[#00D9FF]/30',
-      platforms: ['Salesforce', 'HubSpot', 'Zuora'],
-      description: 'Customer relationship and revenue systems',
-    },
-    {
-      title: 'Project Management',
-      icon: BarChart3,
-      color: 'from-[#F59E0B]',
-      iconBg: 'bg-[#F59E0B]/20',
-      iconColor: 'text-[#F59E0B]',
-      borderColor: 'border-[#F59E0B]/30',
-      platforms: ['ClickUp', 'Monday.com', 'Jira', 'Asana'],
-      description: 'Team collaboration and project tracking',
-    },
-    {
-      title: 'Communication',
-      icon: MessageCircle,
-      color: 'from-[#EC4899]',
-      iconBg: 'bg-[#EC4899]/20',
-      iconColor: 'text-[#EC4899]',
-      borderColor: 'border-[#EC4899]/30',
-      platforms: ['Slack', 'Microsoft Teams'],
-      description: 'Enterprise messaging and notifications',
-    },
-    {
-      title: 'AI & Intelligence',
-      icon: Zap,
-      color: 'from-[#8B5CF6]',
-      iconBg: 'bg-[#8B5CF6]/20',
-      iconColor: 'text-[#8B5CF6]',
-      borderColor: 'border-[#8B5CF6]/30',
-      platforms: ['OpenAI', 'Anthropic Claude', 'Local LLMs'],
-      description: 'Advanced AI and prompt engineering',
-    },
-    {
-      title: 'Cloud & Infrastructure',
-      icon: Cloud,
-      color: 'from-[#00D9FF]',
-      iconBg: 'bg-[#00D9FF]/20',
-      iconColor: 'text-[#00D9FF]',
-      borderColor: 'border-[#00D9FF]/30',
-      platforms: ['Google Cloud', 'AWS'],
-      description: 'Scalable infrastructure and deployment',
-    },
-    {
-      title: 'Payments & Finance',
-      icon: GitBranch,
-      color: 'from-[#3B82F6]',
-      iconBg: 'bg-[#3B82F6]/20',
-      iconColor: 'text-[#3B82F6]',
-      borderColor: 'border-[#3B82F6]/30',
-      platforms: ['Stripe', 'PayPal'],
-      description: 'Payment processing and transactions',
-    },
-  ];
-
   return (
-    <section id="tech-stack" className="py-32 bg-gradient-to-b from-[#1E3A8A] to-[#0A0E27] relative overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0">
-        <img
-          src="https://images.pexels.com/photos/3587620/pexels-photo-3587620.jpeg?auto=compress&cs=tinysrgb&w=1600"
-          alt="Technology background"
-          className="w-full h-full object-cover opacity-10 mix-blend-overlay"
-        />
+    <section className="py-24 relative overflow-hidden">
+      {/* Subtle background glow */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-gradient-radial from-blue/5 via-transparent to-transparent rounded-full blur-3xl" />
       </div>
 
-      {/* Tech Grid Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <svg className="w-full h-full" viewBox="0 0 1200 600">
-          <defs>
-            <pattern id="tech-grid" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
-              <rect x="0" y="0" width="120" height="120" fill="none" stroke="#00D9FF" strokeWidth="1" />
-              <circle cx="60" cy="60" r="2" fill="#3B82F6" opacity="0.5" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#tech-grid)" />
-        </svg>
-      </div>
-
-      {/* Glowing Orbs */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-[#00D9FF] rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 left-1/4 w-[600px] h-[600px] bg-[#8B5CF6] rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        {/* Header */}
-        <div className="text-center mb-20">
-          <Badge variant="outline" className="border-[#00D9FF]/40 bg-[#00D9FF]/10 text-[#00D9FF] hover:bg-[#00D9FF]/20 mb-6 px-4 py-2 text-sm font-semibold">
-            <Sparkles className="w-4 h-4 mr-2" />
-            Tools of the Trade
-          </Badge>
-          <h2 className="text-5xl md:text-7xl font-black text-white leading-tight">
-            The Platforms I{' '}
-            <span className="bg-gradient-to-r from-[#00D9FF] via-[#3B82F6] to-[#8B5CF6] text-transparent bg-clip-text">
-              Master
-            </span>
+      {/* Header */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-14">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center"
+        >
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <Sparkles className="w-4 h-4 text-blue" />
+            <span className="text-sm font-medium text-blue tracking-wide uppercase">Technology Stack</span>
+          </div>
+          <h2 className="serif text-3xl md:text-5xl font-normal italic text-foreground mb-4">
+            Tools I Master
           </h2>
-          <p className="text-xl md:text-2xl text-[#94A3B8] mt-6 font-light max-w-3xl mx-auto">
-            Specialized in making incompatible systems work together seamlessly
+          <p className="text-muted-foreground max-w-lg mx-auto">
+            From automation platforms to AI APIs — I connect and orchestrate your entire tech ecosystem.
           </p>
-        </div>
+        </motion.div>
+      </div>
 
-        {/* Tech Stack Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {categories.map((category, index) => {
-            const Icon = category.icon;
-            return (
-              <Card
-                key={index}
-                className={`group relative bg-gradient-to-br from-[#1E3A8A]/40 to-[#0A0E27]/60 border-2 ${category.borderColor} hover:border-[#00D9FF]/60 hover:shadow-2xl hover:shadow-[#00D9FF]/20 hover:-translate-y-3 transition-all duration-500 overflow-hidden backdrop-blur-sm`}
-                style={{
-                  animation: `fadeInUp 0.6s ease-out ${index * 0.08}s both`,
-                }}
+      {/* Category Pills */}
+      <div className="max-w-4xl mx-auto px-6 lg:px-8 mb-12">
+        <motion.div 
+          className="flex flex-wrap justify-center gap-3"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+        >
+          {categories.map((category, index) => (
+            <motion.div
+              key={category.name}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 + index * 0.05 }}
+              className="flex items-center gap-2 px-4 py-2 rounded-full border border-border/50 bg-card/50 backdrop-blur-sm"
+            >
+              <category.icon className={`w-4 h-4 ${category.color}`} />
+              <span className="text-sm font-medium text-muted-foreground">{category.name}</span>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Marquee with logos */}
+      <div className="relative">
+        {/* Gradient fade edges */}
+        <div className="absolute left-0 top-0 bottom-0 w-40 bg-gradient-to-r from-background via-background/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-40 bg-gradient-to-l from-background via-background/80 to-transparent z-10 pointer-events-none" />
+        
+        {/* Row 1 - slower animation */}
+        <div className="mb-4 overflow-hidden">
+          <motion.div 
+            className="flex gap-4 w-max"
+            animate={{ x: ['0%', '-33.33%'] }}
+            transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
+          >
+            {tripleTools.map((tool, index) => (
+              <motion.div
+                key={`${tool.name}-${index}`}
+                whileHover={{ scale: 1.05, y: -2 }}
+                className="flex items-center gap-3 px-5 py-3 rounded-xl border border-border/50 bg-card/80 backdrop-blur-sm hover:border-blue/40 hover:bg-card transition-all cursor-default whitespace-nowrap group"
               >
-                {/* Glow Effect */}
-                <div className="absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-br from-[#00D9FF]/20 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
-
-                <CardHeader className="relative z-10">
-                  <div
-                    className={`w-14 h-14 ${category.iconBg} rounded-2xl flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 border ${category.borderColor}`}
-                  >
-                    <Icon size={28} className={category.iconColor} />
-                  </div>
-
-                  <CardTitle className="text-xl font-bold text-white group-hover:text-[#00D9FF] transition-colors">
-                    {category.title}
-                  </CardTitle>
-                </CardHeader>
-
-                <CardContent className="relative z-10">
-                  <CardDescription className="text-sm text-[#94A3B8] mb-6 font-light leading-relaxed">
-                    {category.description}
-                  </CardDescription>
-
-                  <div className="space-y-2">
-                    {category.platforms.map((platform, pIdx) => (
-                      <div
-                        key={pIdx}
-                        className="flex items-center space-x-2 text-[#94A3B8] group-hover:text-white transition-colors"
-                      >
-                        <div className={`w-2 h-2 ${category.iconBg} rounded-full border ${category.borderColor}`}></div>
-                        <span className="text-sm font-medium">{platform}</span>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-
-                {/* Bottom Accent */}
-                <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${category.color} to-transparent opacity-50 group-hover:opacity-100 transition-opacity`}></div>
-              </Card>
-            );
-          })}
+                <img 
+                  src={tool.logo} 
+                  alt={tool.name} 
+                  className="w-6 h-6 object-contain"
+                />
+                <span className="font-medium text-sm text-foreground group-hover:text-blue transition-colors">
+                  {tool.name}
+                </span>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mt-20 text-center">
-          <Card className="bg-gradient-to-r from-[#00D9FF]/10 via-[#3B82F6]/10 to-[#8B5CF6]/10 border-2 border-[#00D9FF]/30 backdrop-blur-lg hover:border-[#00D9FF]/50 transition-all duration-300">
-            <CardContent className="p-8 md:p-12">
-              <div className="flex justify-center mb-6">
-                <div className="p-4 rounded-full bg-gradient-to-br from-[#00D9FF]/20 to-[#3B82F6]/20 border border-[#00D9FF]/40">
-                  <Workflow className="text-[#00D9FF]" size={48} />
-                </div>
-              </div>
-              <h3 className="text-3xl md:text-4xl font-black text-white mb-4">
-                20+ Platforms. Infinite Possibilities.
-              </h3>
-              <p className="text-[#94A3B8] text-lg md:text-xl font-light max-w-3xl mx-auto">
-                Every integration is custom-built for your specific needs. If it has an API, I can connect it.
-              </p>
-            </CardContent>
-          </Card>
+        {/* Row 2 - reverse direction, slower */}
+        <div className="overflow-hidden">
+          <motion.div 
+            className="flex gap-4 w-max"
+            animate={{ x: ['-33.33%', '0%'] }}
+            transition={{ duration: 55, repeat: Infinity, ease: 'linear' }}
+          >
+            {[...tripleTools].reverse().map((tool, index) => (
+              <motion.div
+                key={`${tool.name}-rev-${index}`}
+                whileHover={{ scale: 1.05, y: -2 }}
+                className="flex items-center gap-3 px-5 py-3 rounded-xl border border-border/50 bg-card/80 backdrop-blur-sm hover:border-blue/40 hover:bg-card transition-all cursor-default whitespace-nowrap group"
+              >
+                <img 
+                  src={tool.logo} 
+                  alt={tool.name} 
+                  className="w-6 h-6 object-contain"
+                />
+                <span className="font-medium text-sm text-foreground group-hover:text-blue transition-colors">
+                  {tool.name}
+                </span>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </div>
 
-      <style>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </section>
   );
 }
