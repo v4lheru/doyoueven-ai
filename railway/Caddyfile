@@ -12,8 +12,8 @@
 	header X-Content-Type-Options nosniff
 	header /assets/* Cache-Control "public, max-age=31536000, immutable"
 
-	@www host www.doyoueven.ai
-	redir @www https://doyoueven.ai{uri} 301
+	@apex host doyoueven.ai
+	redir @apex https://www.doyoueven.ai{uri} 301
 	@winter path /winteranalytics2026 /winteranalytics2026/ /winteranalytics2026.html /winteranalytics2026/index.html
 	redir @winter "/speaking#winter-analytics" 301
 	@missing path /404 /404.html

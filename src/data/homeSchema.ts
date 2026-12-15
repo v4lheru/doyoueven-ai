@@ -57,7 +57,7 @@ export const servicesSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   serviceType: 'AI & Workflow Automation Consulting',
-  provider: { '@type': 'Organization', name: 'doyoueven.ai', url: 'https://doyoueven.ai' },
+  provider: { '@type': 'Organization', name: 'doyoueven.ai', url: 'https://www.doyoueven.ai' },
   areaServed: 'Worldwide',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',

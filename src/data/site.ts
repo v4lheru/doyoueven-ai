@@ -1,6 +1,6 @@
 import projects from './portfolio.json';
 
-export const origin = 'https://doyoueven.ai';
+export const origin = 'https://www.doyoueven.ai';
 export const casePaths: Record<string, string> = {
   renewals: '/case-studies/churn-prediction',
   feedback: '/case-studies/customer-feedback-analysis',

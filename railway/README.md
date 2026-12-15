@@ -10,8 +10,6 @@ Run `sh railway/package.sh` from the project root after installing the locked de
 
 ## Domain cutover
 
-- Keep the old host online. Export the complete GoDaddy zone and check DNSSEC before a nameserver change. Current web records on 15 December 2026 are apex A 185.158.133.1 and www CNAME doyoueven.ai. Confirm them again before switching.
-- Keep GoDaddy as registrar. To preserve the bare domain, use DNS supporting root CNAME flattening, such as Cloudflare. Copy the entire zone including mail and verification records. Keep old web targets in place through the nameserver transition and verify resolution before switching the web records.
-- Add doyoueven.ai and www.doyoueven.ai to Railway. Use the exact verification TXT records and web targets it supplies. Use DNS-only mode for initial validation. Do not point the apex at a guessed Railway IP.
-- Verify valid HTTPS, apex 200 without a noindex header, www redirect with path and query preserved, sitemap, booking links, and contact and speaking forms. Check from multiple networks after DNS propagation before retiring the old project.
-- For rollback while the old site remains active, restore the previous web records at the active DNS provider. Keep mail and unrelated records intact.
+The canonical hostname is www.doyoueven.ai. Add it to the Railway website service on port 8080. At GoDaddy, set the Railway verification TXT and replace the existing www CNAME with the target supplied by Railway. Preserve mail and unrelated records.
+
+Once HTTPS works on www, configure permanent unmasked forwarding from the bare domain to https://www.doyoueven.ai. Verify a nested URL with a query string, both forms and the sitemap. Never forward www back to the bare domain.

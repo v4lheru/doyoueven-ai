@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://doyoueven.ai/sitemap.xml
+Sitemap: https://www.doyoueven.ai/sitemap.xml
