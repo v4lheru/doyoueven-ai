@@ -1,3 +1,4 @@
+import { startAnalytics } from './analytics';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
@@ -32,3 +33,5 @@ if (node.dataset.path === path && !new URLSearchParams(location.search).has('dem
 } else {
   createRoot(node).render(app);
 }
+
+startAnalytics();

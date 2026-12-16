@@ -1,3 +1,4 @@
+import { track } from '@/analytics';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check, Copy, LoaderCircle } from 'lucide-react';
 import { calendar, email } from '@/data/links';
@@ -73,6 +74,7 @@ export default function InquiryForm({ speaking = false }: { speaking?: boolean }
         setStatus('inactive');
       } else if (response.ok && (result.success === true || result.success === 'true')) {
         setStatus('sent');
+        track(speaking ? 'speaking-enquiry' : 'project-enquiry');
       } else {
         setStatus('error');
       }
