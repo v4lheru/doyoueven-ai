@@ -63,6 +63,7 @@ export function startAnalytics() {
     switch (link.getAttribute('href')) {
       case '#pricing':
       case '#individuals': track('second-brain-personal'); break;
+      case '#companies':
       case '#company-pricing': track('second-brain-company'); break;
     }
   }, true);
