@@ -563,18 +563,26 @@
   gap: 8px;
   margin: 32px 0 38px;
 }
-.use-filters button {
+.pilot-test {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.pilot-test summary { color: var(--cobalt); cursor: pointer; font-weight: 600; }
+.pilot-test p { margin-top: 10px; max-width: 45ch; }
+.use-filters a {
+  scroll-margin-top: calc(var(--nav) + 28px);
   padding: 11px 17px;
   border-radius: 48px;
   border: 1px solid #c8cede;
   font-size: 14px;
   font-weight: 600;
 }
-.use-filters button:hover {
+.use-filters a:hover {
   color: var(--cobalt);
   border-color: currentColor;
 }
-.use-filters button[aria-pressed='true'] {
+.use-filters a[aria-current] {
   background: var(--cobalt);
   border-color: var(--cobalt);
   color: white;
@@ -726,7 +734,7 @@
     margin: 20px 0 28px;
     gap: 6px;
   }
-  .use-filters button {
+  .use-filters a {
     padding: 10px 13px;
     font-size: 13px;
   }

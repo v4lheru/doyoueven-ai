@@ -190,8 +190,10 @@ function article(page: Page): string[] {
           list(w.scenarios.map(([label, result]) => label + ' — ' + result)),
           link('Try this example', '/n8n-workflows#' + w.id),
         ]),
-        ...useCases.flatMap(({ team, items }) => [
+        ...useCases.flatMap(({ team, items, slug, test }) => [
           title(team + ' use cases'),
+          link('Explore ' + team + ' workflows', '/n8n-workflows#' + slug),
+          'Pilot test — ' + test,
           list(items.map((item) => item.name + ' — ' + item.detail)),
         ]),
       ];

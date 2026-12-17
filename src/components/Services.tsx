@@ -6,7 +6,7 @@ const services = [
   [
     'Workflow automation',
     'We connect the steps between tools like Slack, HubSpot, and Google Workspace. When a step fails, your team can see what happened and safely pick up where it left off.',
-    '/services#automation',
+    '/n8n-workflows',
   ],
   [
     'AI agents & integrations',
@@ -50,7 +50,7 @@ export const Services = () => (
           <AccordionContent>
             <p>{copy}</p>
             <Link to={url} className="text-link mt-5">
-              Explore service <ArrowRight size={16} />
+              {i === 0 ? 'Explore 24 n8n workflow examples' : 'Explore service'} <ArrowRight size={16} />
             </Link>
           </AccordionContent>
         </AccordionItem>

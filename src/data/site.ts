@@ -30,7 +30,7 @@ export const pages: Page[] = [
     path: '/services',
     component: 'ServicesPage',
     label: 'Workflow automation',
-    title: 'Workflow Automation Services & n8n Consulting | DYE',
+    title: 'Workflow Automation Services & n8n Consulting | doyoueven.ai',
     description:
       'Connect business tools with n8n, APIs and AI agents. Run a feedback workflow and see how we handle duplicate events, review, retries and data conflicts.',
     service: 'Business process automation consulting and integration',
@@ -130,7 +130,7 @@ export const pages: Page[] = [
     path: '/n8n-workflows',
     component: 'N8nPage',
     label: 'n8n workflows',
-    title: 'n8n Workflow Examples for Operations Teams | DYE',
+    title: '24 n8n Workflow Examples for Operations Teams | doyoueven.ai',
     description:
       'Explore 24 handpicked n8n use cases across finance, IT, sales, marketing, product and research. Try four interactive workflow examples with sample data.',
     parent: '/services',

@@ -125,10 +125,17 @@ function Showcase() {
 const areas = [Wallet, BriefcaseBusiness, Layers, Megaphone, ChartNoAxesCombined, Settings2];
 function Library() {
   const [term, setTerm] = useState('');
+  const { hash } = useLocation();
   const [area, setArea] = useState('');
+  // The pre-rendered page lists all teams, including on a direct fragment visit.
+  useEffect(() => {
+    const group = useCases.find(item => '#' + item.slug === hash);
+    if (group || hash === '#use-cases' || !hash) setArea(group?.team ?? '');
+  }, [hash]);
   const query = term.trim().toLowerCase();
   const matches = useCases
-    .map(({ team, items }, index) => ({
+    .map(({ team, test, items }, index) => ({
+      test,
       team,
       Icon: areas[index],
       items: items.filter(
@@ -159,22 +166,26 @@ function Library() {
           />
         </label>
       </div>
-      <div className="use-filters" role="group" aria-label="Filter use cases by team">
-        {['', ...useCases.map((g) => g.team)].map((team) => (
-          <button key={team} onClick={() => setArea(team)} aria-pressed={area === team}>
-            {team || 'All teams'}
-          </button>
+      <nav className="use-filters" aria-label="Filter use cases by team">
+        <Link to="#use-cases" aria-current={!area ? 'location' : undefined}>All teams</Link>
+        {useCases.map(({ team, slug }) => (
+          <Link key={slug} id={slug} to={'#' + slug} aria-current={area === team ? 'location' : undefined}>
+            {team}
+          </Link>
         ))}
-      </div>
+      </nav>
       <p role="status" className="sr-only">
         {total} matching use cases
       </p>
-      {matches.map(({ team, Icon, items }) => (
+      {matches.map(({ team, Icon, test, items }) => (
         <section className="use-group" key={team}>
-          <h3>
-            <Icon size={24} />
-            {team}
-          </h3>
+          <div>
+            <h3><Icon size={24} />{team}</h3>
+            <details className="pilot-test">
+              <summary>How to test a pilot</summary>
+              <p>{test}</p>
+            </details>
+          </div>
           <div className="use-list">
             {items.map(({ name, detail, demo }) => (
               <article key={name}>
@@ -193,15 +204,9 @@ function Library() {
       {!total && (
         <div className="use-empty">
           <p>No examples match those filters.</p>
-          <button
-            className="text-link"
-            onClick={() => {
-              setArea('');
-              setTerm('');
-            }}
-          >
+          <Link to="#use-cases" className="text-link" onClick={() => setTerm('')}>
             Clear filters <X size={15} />
-          </button>
+          </Link>
         </div>
       )}
     </section>

@@ -1,5 +1,5 @@
 export const selection =
-  'We’ve handpicked a few of the hundreds of workflows we’ve built. Try a scenario or find a use case for your team.';
+  'What happens when an invoice arrives late or a customer reports the same issue twice? Try four interactive examples, then explore a selection from hundreds of workflows we’ve built.';
 
 export interface Workflow {
   id: 'invoice' | 'support' | 'search' | 'feedback';
@@ -100,9 +100,11 @@ export const workflows: Workflow[] = [
 ];
 
 type UseCase = { name: string; detail: string; demo?: Workflow['id'] };
-export const useCases: { team: string; items: UseCase[] }[] = [
+export const useCases: { team: string; slug: string; test: string; items: UseCase[] }[] = [
   {
     team: 'Finance & IT',
+    slug: 'finance-it',
+    test: 'Send the same invoice twice, once without the attachment. Finance should see one complete request and one approval history.',
     items: [
       {
         name: 'Invoice processing',
@@ -129,6 +131,8 @@ export const useCases: { team: string; items: UseCase[] }[] = [
   },
   {
     team: 'Sales & success',
+    slug: 'sales',
+    test: 'Give the assistant two versions of a pricing policy. Check that its answer cites the current version and that the rep can open it.',
     items: [
       {
         name: 'Document search with citations',
@@ -153,6 +157,8 @@ export const useCases: { team: string; items: UseCase[] }[] = [
   },
   {
     team: 'Product',
+    slug: 'product',
+    test: 'Repeat the same complaint in a call, a ticket and a chat. Check that the report counts one customer and keeps all three references.',
     items: [
       {
         name: 'Feedback verification',
@@ -177,6 +183,8 @@ export const useCases: { team: string; items: UseCase[] }[] = [
   },
   {
     team: 'Marketing',
+    slug: 'marketing',
+    test: 'Change the launch date after a brief is approved. Check that the campaign calendar updates and the owner sees which posts need review.',
     items: [
       {
         name: 'Creative brief intake',
@@ -200,6 +208,8 @@ export const useCases: { team: string; items: UseCase[] }[] = [
   },
   {
     team: 'Research',
+    slug: 'research',
+    test: 'Include three articles that quote the same press release. A useful briefing should show one announcement and identify the original source.',
     items: [
       {
         name: 'Industry news briefings',
@@ -224,6 +234,8 @@ export const useCases: { team: string; items: UseCase[] }[] = [
   },
   {
     team: 'Operations',
+    slug: 'operations',
+    test: 'Interrupt a workflow after it creates a task. When you retry, the original task should still be the only one in the queue.',
     items: [
       {
         name: 'Automation intake',

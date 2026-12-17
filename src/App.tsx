@@ -2,12 +2,11 @@ import { lazy, Suspense, type ComponentType } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { pages, missing } from './data/site';
 import Seo from './components/Seo';
-import Index from './pages/Index';
 
-const loaders = import.meta.glob<{ default: ComponentType }>(['./pages/*.tsx', '!./pages/Index.tsx']);
+const loaders = import.meta.glob<{ default: ComponentType }>('./pages/*.tsx');
 const components = Object.fromEntries(Object.entries(loaders).map(([file, load]) => [file, lazy(load)]));
 const routes = [...pages, missing].map((page) => {
-  const Component = page.component === 'Index' ? Index : components['./pages/' + page.component + '.tsx'];
+  const Component = components['./pages/' + page.component + '.tsx'];
   return (
     <Route
       key={page.path}
