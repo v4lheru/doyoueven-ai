@@ -37,7 +37,7 @@ export const Services = () => (
         Services<span>.</span>
       </h2>
       <Link className="text-link mt-6" to="/services">
-        All services <ArrowRight size={18} />
+        Workflow automation consulting <ArrowRight size={18} />
       </Link>
     </div>
     <Accordion type="single" collapsible defaultValue={services[0][0]}>

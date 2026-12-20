@@ -6,25 +6,39 @@ import Workflow from '@/components/Workflow';
 import PageHeading from '@/components/PageHeading';
 import CTA from '@/components/CTA';
 
-import { capabilities, paths } from '@/data/capabilities';
+import { capabilities, consulting, paths } from '@/data/capabilities';
 export default function ServicesPage() {
   return (
     <>
       <Navigation />
       <main>
         <PageHeading
-          label="Services"
-          title="Workflow automation services"
-          intro="We connect business systems with n8n, APIs and AI agents. Run a sample workflow to see how customer feedback gets checked before it reaches a report."
+          label="Business process automation"
+          title="Workflow automation consulting"
+          intro="We help operations teams decide what to automate, connect their tools and test the result. Try the feedback workflow to see where a human review makes a difference."
           visual={<Workflow />}
         >
           <a href="#capabilities" className="action">
             What we build <ArrowRight size={17} />
           </a>
-          <Link to="/case-studies" className="text-link">
-            See our work
+          <Link to="/ai-readiness-audit#roi" className="text-link">
+            Estimate your ROI
           </Link>
         </PageHeading>
+        <section className="shell">
+          <h2 className="display mb-8">
+            How we work<span>.</span>
+          </h2>
+          <div className="case-steps">
+            {consulting.map(([title, detail], i) => (
+              <div key={title}>
+                <span className="eyebrow text-blue">0{i + 1} / Consulting</span>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
         <section className="shell service-map" id="capabilities">
           {capabilities.map(([id, name, question, description, label, url], i) => (
             <article key={id} id={id}>

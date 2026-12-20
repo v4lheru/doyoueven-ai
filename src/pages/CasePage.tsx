@@ -59,8 +59,9 @@ export default function CasePage() {
         </article>
         <div className="more-reading">
           <div className="shell join">
-            <Link className="text-link" to={'/blog#' + project.id}>
-              Related field note <ArrowRight size={16} />
+            <Link className="text-link" to={project.id === 'controls' ? '/services' : '/blog#' + project.id}>
+              {project.id === 'controls' ? 'Workflow consulting' : 'Related field note'}{' '}
+              <ArrowRight size={16} />
             </Link>
             <Link className="action" to={url}>
               {name}

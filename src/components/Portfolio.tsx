@@ -134,7 +134,7 @@ export function Portfolio() {
 
 export function ProjectIndex() {
   const [params, setParams] = useSearchParams();
-  const demos = projects.filter((p) => p.form);
+  const demos = projects.filter((p) => casePaths[p.id]);
   const index = Math.max(
     0,
     demos.findIndex((p) => p.id === params.get('demo')),

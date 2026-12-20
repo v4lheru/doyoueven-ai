@@ -129,7 +129,7 @@ function Library() {
   const [area, setArea] = useState('');
   // The pre-rendered page lists all teams, including on a direct fragment visit.
   useEffect(() => {
-    const group = useCases.find(item => '#' + item.slug === hash);
+    const group = useCases.find((item) => '#' + item.slug === hash);
     if (group || hash === '#use-cases' || !hash) setArea(group?.team ?? '');
   }, [hash]);
   const query = term.trim().toLowerCase();
@@ -167,7 +167,9 @@ function Library() {
         </label>
       </div>
       <nav className="use-filters" aria-label="Filter use cases by team">
-        <Link to="#use-cases" aria-current={!area ? 'location' : undefined}>All teams</Link>
+        <Link to="#use-cases" aria-current={!area ? 'location' : undefined}>
+          All teams
+        </Link>
         {useCases.map(({ team, slug }) => (
           <Link key={slug} id={slug} to={'#' + slug} aria-current={area === team ? 'location' : undefined}>
             {team}
@@ -180,7 +182,10 @@ function Library() {
       {matches.map(({ team, Icon, test, items }) => (
         <section className="use-group" key={team}>
           <div>
-            <h3><Icon size={24} />{team}</h3>
+            <h3>
+              <Icon size={24} />
+              {team}
+            </h3>
             <details className="pilot-test">
               <summary>How to test a pilot</summary>
               <p>{test}</p>
@@ -238,10 +243,11 @@ export default function N8nPage() {
         <Library />
         <section className="join">
           <div>
-            <h2>Bring us your exception.</h2>
+            <h2>Need help with n8n?</h2>
             <p>
-              Walk us through the case that always needs a human fix. We’ll help you decide which steps to
-              automate and where to keep a reviewer.
+              Bring a failed run or a process you want to automate. Our n8n consulting starts with the
+              trigger, the data and what should happen if a step fails. We’ll help you scope a repair or a new
+              build.
             </p>
           </div>
           <a href={calendar} target="_blank" rel="noopener noreferrer" className="action">

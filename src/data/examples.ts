@@ -1,4 +1,18 @@
 export const examples: Record<string, string[][]> = {
+  controls: [
+    [
+      'Matching evidence',
+      'The change and the approval agree. Keep the reference with the result so a reviewer can retrace the decision during an audit.',
+    ],
+    [
+      'Different amounts',
+      'An approval exists, but the amount changed. A simple check for an approval ID would miss this. The reviewer needs both amounts before deciding what to do.',
+    ],
+    [
+      'Missing evidence',
+      'An empty match can mean that the approval arrived after the export. Check the reporting window before treating the change as unauthorized.',
+    ],
+  ],
   renewals: [
     [
       'Choose the decision date',
@@ -43,6 +57,7 @@ export const examples: Record<string, string[][]> = {
   ],
 };
 export const nextSteps: Record<string, string[]> = {
+  controls: ['Estimate automation ROI', '/ai-readiness-audit#roi'],
   renewals: ['Explore custom AI development', '/custom-ai-applications'],
   feedback: ['Explore workflow automation', '/services'],
   repacted: ['Explore Claude Code training', '/ai-training'],

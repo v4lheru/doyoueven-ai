@@ -4,6 +4,7 @@ export const origin = 'https://www.doyoueven.ai';
 export const casePaths: Record<string, string> = {
   renewals: '/case-studies/churn-prediction',
   feedback: '/case-studies/customer-feedback-analysis',
+  controls: '/case-studies/financial-reconciliation',
   repacted: '/case-studies/repacted',
 };
 export type Page = {
@@ -24,15 +25,15 @@ export const pages: Page[] = [
     label: 'doyoueven.ai',
     title: 'AI Automation Studio & Custom Software | doyoueven.ai',
     description:
-      'We build AI systems, custom applications and automated workflows for operations teams. Try three interactive case studies or book a free discovery call.',
+      'We build AI systems, custom applications and automated workflows for operations teams. Try interactive case studies or book a free discovery call.',
   },
   {
     path: '/services',
     component: 'ServicesPage',
     label: 'Workflow automation',
-    title: 'Workflow Automation Services & n8n Consulting | doyoueven.ai',
+    title: 'Workflow Automation Consulting & Services | doyoueven.ai',
     description:
-      'Connect business tools with n8n, APIs and AI agents. Run a feedback workflow and see how we handle duplicate events, review, retries and data conflicts.',
+      'Map a manual process, test a pilot and hand it over to your team. Explore workflow automation consulting with n8n, custom integrations and AI.',
     service: 'Business process automation consulting and integration',
   },
   {
@@ -70,7 +71,7 @@ export const pages: Page[] = [
     label: 'AI case studies',
     title: 'AI & Workflow Automation Case Studies | doyoueven.ai',
     description:
-      'Explore selected engineering projects. Try a churn prediction backtest, check an AI report against customer feedback and review a coding agent’s test evidence.',
+      'Try interactive case studies in financial reconciliation, churn prediction, customer feedback analysis and AI coding agents. Explore selected automation projects.',
     type: 'CollectionPage',
   },
   {
@@ -86,9 +87,9 @@ export const pages: Page[] = [
     path: '/ai-readiness-audit',
     component: 'AuditPage',
     label: 'AI readiness assessment',
-    title: 'AI Readiness Assessment & Automation Audit | DYE',
+    title: 'Automation ROI Calculator & AI Readiness Audit | doyoueven.ai',
     description:
-      'Estimate time saved on one workflow, check your AI readiness and see a sample audit. Get a prioritized plan for automation, human review and rollout.',
+      'Estimate automation ROI, payback and hours saved with your own costs. Download the monthly forecast and check whether your workflow is ready for a pilot.',
     parent: '/services',
     service: 'AI readiness assessment and automation audit',
   },
@@ -149,6 +150,7 @@ export const pages: Page[] = [
         {
           renewals: 'Customer Churn Prediction Backtest | DYE Case Study',
           feedback: 'AI Customer Feedback Analysis | DYE Case Study',
+          controls: 'Financial Reconciliation Automation | doyoueven.ai',
           repacted: 'rePACTed | Multi-Agent Orchestration for Claude Code',
         } as Record<string, string>
       )[p.id],

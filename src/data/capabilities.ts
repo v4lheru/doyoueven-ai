@@ -1,3 +1,17 @@
+export const consulting = [
+  [
+    'Map the manual work',
+    'Show us a normal run and the last one that went wrong. We map who handles each step, where data changes hands and how long the exceptions take.',
+  ],
+  [
+    'Test a small pilot',
+    'We replay past cases and compare the result with your team’s decisions. Together we set a limit on errors and measure how much review time remains.',
+  ],
+  [
+    'Hand over the workflow',
+    'Your team gets the working automation, monitoring and a recovery guide. We walk the owner through a failed run so they can fix it without duplicating work.',
+  ],
+];
 export const capabilities = [
   [
     'automation',
@@ -6,6 +20,14 @@ export const capabilities = [
     'We connect triggers, approvals and delivery in n8n, Make or code. Each run keeps enough history to retry a failed step without sending the same report twice.',
     'Explore n8n workflows',
     '/n8n-workflows',
+  ],
+  [
+    'finance',
+    'Finance operations',
+    'Can we account for every billing change?',
+    'We match changes to approvals and flag discrepancies for review. In one run, the comparison alone took under two minutes for over 34,000 rows.',
+    'Inspect a reconciliation',
+    '/case-studies/financial-reconciliation',
   ],
   [
     'agents',
@@ -39,6 +61,10 @@ export const paths = [
     '/custom-ai-applications',
   ],
   ['AI training', 'Learn to delegate work to Claude Code, Cowork and Codex.', '/ai-training'],
-  ['Second Brain', 'Build a personal Obsidian vault or a company knowledge base with group access controls.', '/second-brain'],
+  [
+    'Second Brain',
+    'Build a personal Obsidian vault or a company knowledge base with group access controls.',
+    '/second-brain',
+  ],
   ['AI readiness audit', 'Prioritize improvements by time, risk and effort.', '/ai-readiness-audit'],
 ];

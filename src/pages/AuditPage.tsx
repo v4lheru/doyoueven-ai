@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import TimeEstimator from '@/components/TimeEstimator';
@@ -53,22 +54,34 @@ export default function AuditPage() {
             <br /> automate <span>first?</span>
           </h1>
         </section>
+        <TimeEstimator />
         <section className="audit-plan">
           <div>
-            <h2>Start with one recurring task.</h2>
+            <h2>How we calculate the return</h2>
             <p>
-              Use the sliders to estimate how much time it takes. Then consider the cost of a mistake. An hour
-              spent checking a payment can be worth keeping.
+              Multiply monthly runs by adoption and minutes saved, then divide by 60. At 400 runs, 75%
+              adoption and ten minutes saved, that frees up 50 hours a month.
             </p>
             <p>
-              During the audit, we map your workflows, check data access and rank the changes by expected
-              return, effort and risk.
+              We value those hours at your hourly cost. Year one ROI divides the net value by the full cost of
+              the build and twelve months of upkeep. Payback divides the build cost by monthly value after
+              upkeep.
             </p>
-            <a href={calendar} target="_blank" rel="noopener noreferrer" className="action dark">
-              Discuss the audit <ArrowUpRight size={17} />
-            </a>
           </div>
-          <TimeEstimator />
+          <div>
+            <h2>What could change the result?</h2>
+            <p>
+              Freed hours only turn into cash savings if spending falls. Include software fees and maintenance
+              in upkeep. If rollout takes time, try a lower adoption rate.
+            </p>
+            <p>
+              In a finance workflow, a fast comparison still leaves someone to review exceptions. Our one to
+              two week audit checks that work, data access and risk before we recommend a pilot.
+            </p>
+            <Link to="/case-studies/financial-reconciliation" className="text-link">
+              Try the finance example <ArrowUpRight size={17} />
+            </Link>
+          </div>
         </section>
         <ReadinessCheck />
         <section className="block-space audit-report">

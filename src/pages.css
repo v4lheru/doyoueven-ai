@@ -664,12 +664,6 @@
     font-size: 21px;
   }
 }
-.audit-plan .estimator p {
-  font-size: 13px;
-  margin: 22px 7% 0;
-  color: white;
-}
-.estimator input:focus-visible,
 .practice :focus-visible {
   outline-color: white;
 }
