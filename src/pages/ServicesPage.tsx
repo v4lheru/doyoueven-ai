@@ -21,8 +21,8 @@ export default function ServicesPage() {
           <a href="#capabilities" className="action">
             What we build <ArrowRight size={17} />
           </a>
-          <Link to="/ai-readiness-audit#roi" className="text-link">
-            Estimate your ROI
+          <Link to="/case-studies" className="text-link">
+            See our work
           </Link>
         </PageHeading>
         <section className="shell">

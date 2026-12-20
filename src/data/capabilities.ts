@@ -22,14 +22,6 @@ export const capabilities = [
     '/n8n-workflows',
   ],
   [
-    'matching',
-    'Data reconciliation',
-    'What if two lists disagree?',
-    'A missing entry and a different quantity need different checks. Try a fictional stock count to see how a team could decide what to review.',
-    'Compare sample lists',
-    '/ai-readiness-audit#matching',
-  ],
-  [
     'agents',
     'AI agents',
     'Which calls still need a person?',
@@ -66,5 +58,4 @@ export const paths = [
     'Build a personal Obsidian vault or a company knowledge base with group access controls.',
     '/second-brain',
   ],
-  ['AI readiness audit', 'Prioritize improvements by time, risk and effort.', '/ai-readiness-audit'],
 ];

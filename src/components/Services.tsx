@@ -23,11 +23,6 @@ const services = [
     'Bring real tasks to a hands-on workshop. Your team will learn when to use Claude Code, Codex or Cowork, how to give instructions, and how to check the results.',
     '/ai-training',
   ],
-  [
-    'AI readiness audit',
-    'We map manual work across your business and rank opportunities by effort, risk, and expected return. You get a plan for what to build first.',
-    '/ai-readiness-audit',
-  ],
 ];
 
 export const Services = () => (

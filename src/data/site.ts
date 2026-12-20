@@ -83,16 +83,6 @@ export const pages: Page[] = [
     type: 'AboutPage',
   },
   {
-    path: '/ai-readiness-audit',
-    component: 'AuditPage',
-    label: 'AI readiness assessment',
-    title: 'Automation ROI Calculator & AI Readiness Audit | doyoueven.ai',
-    description:
-      'Estimate automation ROI, payback and hours saved with your own costs. Download the monthly forecast and check whether your workflow is ready for a pilot.',
-    parent: '/services',
-    service: 'AI readiness assessment and automation audit',
-  },
-  {
     path: '/blog',
     component: 'BlogPage',
     label: 'Field notes',

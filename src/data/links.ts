@@ -5,7 +5,6 @@ export const services = [
   ['n8n workflows', '/n8n-workflows'],
   ['Custom AI applications', '/custom-ai-applications'],
   ['AI training', '/ai-training'],
-  ['AI readiness audit', '/ai-readiness-audit'],
 ];
 export const featured = [
   ['Second Brain', '/second-brain'],

@@ -24,6 +24,8 @@
 		~.+ ?
 		default ""
 	}
+	@retiredAudit path /ai-readiness-audit /ai-readiness-audit/ /ai-readiness-audit.html /ai-readiness-audit/index.html /ai-readiness-audit.md
+	redir @retiredAudit /services{suffix}{query} 301
 	@home path /index.html
 	redir @home /{suffix}{query} 301
 	@alias path_regexp alias ^(/[a-z0-9][a-z0-9/-]*?)(/index\.html|\.html|/)$

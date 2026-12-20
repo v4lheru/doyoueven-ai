@@ -2,7 +2,6 @@
 .service-map article,
 .workshop,
 .practice .shell,
-.audit-plan,
 .product-stage,
 .directory,
 .journal article {
@@ -20,8 +19,7 @@
 .product-stage h2,
 .join h2,
 .journal h2,
-.profile-sheet h2,
-.audit-plan h2 {
+.profile-sheet h2 {
   font-size: clamp(32px, 3.15vw, 56px);
   line-height: 1.08;
   font-weight: 535;
@@ -33,9 +31,7 @@
 .service-paths p,
 .profile-sheet > p,
 .join p,
-.audit-plan p,
-.product-stage p:not(.eyebrow),
-.audit-report article p {
+.product-stage p:not(.eyebrow) {
   font-size: clamp(16px, 1.25vw, 20px);
   line-height: 1.62;
   color: #53596a;
@@ -67,8 +63,7 @@
   padding-top: 6px;
 }
 .service-paths h3,
-.workshop h3,
-.audit-report h3 {
+.workshop h3 {
   font-size: clamp(23px, 2vw, 36px);
   font-weight: 540;
   line-height: 1.15;
@@ -146,7 +141,6 @@
   color: #88f7cb;
 }
 .practice .display,
-.audit-intro .display,
 .journal h1,
 .products header h1,
 .network h1,
@@ -266,59 +260,10 @@
 .training .more-reading a {
   background: #0c1721;
 }
-/* Audit */
-.audit,
 .journal,
 .network,
 .products header {
   padding-top: calc(var(--nav) + clamp(44px, 5vw, 92px));
-}
-.audit-intro .eyebrow {
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 20px;
-}
-.audit-intro .eyebrow span:last-child {
-  margin-left: auto;
-}
-.audit-intro .display {
-  margin: 3.5vw 0 4vw;
-}
-.audit-plan {
-  align-items: center;
-}
-.audit-plan p {
-  margin: 1.25em 0;
-}
-.audit-plan .action {
-  margin: 10px 0;
-}
-.audit-report h2 {
-  margin: 24px 0 40px;
-}
-.audit-report article {
-  display: grid;
-  grid-template-columns: 30% 19% 45%;
-  gap: 3%;
-  align-items: center;
-  border-top: 1px solid var(--rule);
-  padding: 32px 0;
-}
-.verdict {
-  background: #c5f8de;
-  color: #064931;
-  border-radius: 50px;
-  padding: 8px 16px;
-  width: fit-content;
-  font-size: 14px;
-  font-weight: 550;
-}
-.rank-1 {
-  color: #704000;
-  background: #ffeabc;
-}
-.rank-2 {
-  color: #343645;
-  background: #e2e5ef;
 }
 /* Application prototype */
 .products header {
@@ -520,7 +465,6 @@
   .service-map article,
   .workshop,
   .practice .shell,
-  .audit-plan,
   .product-stage,
   .directory,
   .journal article,
@@ -538,7 +482,6 @@
     padding: 7%;
     margin: 48px auto;
   }
-  .audit-intro .display,
   .network .display {
     margin: 32px 0;
   }
@@ -576,13 +519,6 @@
   .journal header {
     padding-bottom: 44px;
   }
-  .audit-report article {
-    grid-template-columns: 1fr auto;
-    gap: 18px;
-  }
-  .audit-report article > p {
-    grid-column: 1/-1;
-  }
   .join {
     align-items: start;
     flex-direction: column;
@@ -593,7 +529,6 @@
 }
 @media (max-width: 600px) {
   .practice .display,
-  .audit-intro .display,
   .journal h1,
   .products header h1,
   .network h1,
@@ -603,18 +538,10 @@
   .practice .shell {
     padding-block: 48px;
   }
-  .audit-intro .eyebrow,
   .products header .eyebrow {
     font-size: 10px;
     letter-spacing: 0;
     gap: 7px;
-  }
-  .audit-intro br {
-    display: none;
-  }
-  .verdict {
-    font-size: 12px;
-    padding: 6px 9px;
   }
   .products header .eyebrow .signal-dot {
     display: none;
@@ -659,9 +586,6 @@
   }
   .workshop .filters button {
     padding: 9px 14px;
-  }
-  .audit-report h3 {
-    font-size: 21px;
   }
 }
 .practice :focus-visible {
@@ -939,40 +863,6 @@ h2.display {
     font-size: 14px;
     padding: 0 16px;
   }
-}
-
-.readiness {
-  border-top: 1px solid var(--rule);
-  padding-top: clamp(32px, 5vw, 84px);
-  margin-top: clamp(40px, 6vw, 90px);
-}
-.readiness label {
-  border-top: 1px solid var(--rule);
-  display: flex;
-  align-items: flex-start;
-  padding: 22px 0;
-  gap: 16px;
-  font-size: clamp(16px, 1.3vw, 20px);
-  cursor: pointer;
-}
-.readiness legend {
-  padding-bottom: 20px;
-}
-.readiness input {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  margin-top: 2px;
-  accent-color: var(--cobalt);
-}
-.readiness [role='status'] {
-  padding: 22px;
-  background: #e9edff;
-  border-radius: 14px;
-}
-.readiness [role='status'] p {
-  margin: 12px 0 0;
-  color: #273055;
 }
 
 .brain-options,

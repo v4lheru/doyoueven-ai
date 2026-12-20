@@ -7,7 +7,7 @@ export const homeFaqSchema = {
       name: 'How do I know if my business is ready for AI or automation?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'An AI readiness audit looks at where your team spends time, what data you have, and how you handle exceptions. We use that to rank the opportunities and recommend a first project.',
+        text: 'Start with a recurring task. If you can show us the inputs, what a good result looks like and when someone needs to step in, we can test it together.',
       },
     },
     {
@@ -39,7 +39,7 @@ export const homeFaqSchema = {
       name: 'How do we get started?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Book a free 30-minute discovery call. Bring one process that slows your team down. We’ll walk through it and decide whether a single automation, a broader audit, or a custom application makes sense.',
+        text: 'Book a free 30-minute discovery call. Bring one process that slows your team down. We’ll walk through it and decide whether an automation or a custom application makes sense.',
       },
     },
     {

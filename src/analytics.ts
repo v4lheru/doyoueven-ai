@@ -5,7 +5,7 @@ import { pages } from './data/site';
 const websiteId = 'd6862eab-b24a-4de4-892f-cb69455fdd7a';
 const host = 'www.doyoueven.ai';
 const routes = new Set(pages.map(page => page.path));
-type EventName = 'roi-download' | 'book-call-click' | 'project-enquiry' | 'speaking-enquiry' |
+type EventName = 'book-call-click' | 'project-enquiry' | 'speaking-enquiry' |
   'second-brain-personal' | 'second-brain-company';
 
 type Payload = { url: string; referrer?: string };

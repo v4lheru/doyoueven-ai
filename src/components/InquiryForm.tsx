@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check, Copy, LoaderCircle } from 'lucide-react';
 import { calendar, email } from '@/data/links';
 
-const topics = ['Automation', 'AI application', 'Training', 'Second Brain', 'Audit', 'Other'];
+const topics = ['Automation', 'AI application', 'Training', 'Second Brain', 'Other'];
 
 export default function InquiryForm({ speaking = false }: { speaking?: boolean }) {
   const [topic, setTopic] = useState(speaking ? 'Speaking invitation' : topics[0]);

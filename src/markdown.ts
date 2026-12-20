@@ -6,7 +6,6 @@ import projects from './data/portfolio.json';
 import { notes } from './data/notes';
 import { stages, tiers, faqs, companyTiers, companyTerms, costTerms } from './data/vault';
 import { capabilities, consulting, paths } from './data/capabilities';
-import { sample, readiness, pilot } from './data/sample';
 import { lessons } from './data/lessons';
 import { examples } from './data/examples';
 import { homeFaqSchema } from './data/homeSchema';
@@ -56,7 +55,6 @@ function article(page: Page): string[] {
     case '/services':
       return [
         ...consulting.flatMap(([name, text]) => [title(name), text]),
-        link('Estimate automation ROI', '/ai-readiness-audit#roi'),
         ...capabilities.flatMap(([, name, q, t, label, url]) => [title(name), q + ' ' + t, link(label, url)]),
         title('Where to start'),
         services,
@@ -135,20 +133,6 @@ function article(page: Page): string[] {
           prompt,
           'Check for ' + check,
         ]),
-      ];
-    case '/ai-readiness-audit':
-      return [
-        'The audit takes one to two weeks. We assess data access, risk, effort and return. The automation ROI calculator multiplies monthly runs by adoption, minutes saved after review and hourly cost, then divides by 60. Year one ROI equals the annual value of recovered time less build and upkeep costs, divided by those costs. Recovered time may not translate into cash savings.',
-        title('Readiness check'),
-        list(
-          readiness.map(
-            ([criterion, advice]) =>
-              criterion + ' If this is missing, ' + advice[0].toLowerCase() + advice.slice(1),
-          ),
-        ),
-        pilot,
-        title('Illustrative recommendations'),
-        list(sample.map(([n, , v, w]) => n + ' — ' + v + '. ' + w)),
       ];
     case '/blog':
       return notes.flatMap((n) => [
