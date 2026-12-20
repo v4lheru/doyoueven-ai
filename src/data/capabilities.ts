@@ -22,12 +22,12 @@ export const capabilities = [
     '/n8n-workflows',
   ],
   [
-    'finance',
-    'Finance operations',
-    'Can we account for every billing change?',
-    'We match changes to approvals and flag discrepancies for review. In one run, the comparison alone took under two minutes for over 34,000 rows.',
-    'Inspect a reconciliation',
-    '/case-studies/financial-reconciliation',
+    'matching',
+    'Data reconciliation',
+    'What if two lists disagree?',
+    'A missing entry and a different quantity need different checks. Try a fictional stock count to see how a team could decide what to review.',
+    'Compare sample lists',
+    '/ai-readiness-audit#matching',
   ],
   [
     'agents',

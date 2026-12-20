@@ -4,7 +4,6 @@ export const origin = 'https://www.doyoueven.ai';
 export const casePaths: Record<string, string> = {
   renewals: '/case-studies/churn-prediction',
   feedback: '/case-studies/customer-feedback-analysis',
-  controls: '/case-studies/financial-reconciliation',
   repacted: '/case-studies/repacted',
 };
 export type Page = {
@@ -71,7 +70,7 @@ export const pages: Page[] = [
     label: 'AI case studies',
     title: 'AI & Workflow Automation Case Studies | doyoueven.ai',
     description:
-      'Try interactive case studies in financial reconciliation, churn prediction, customer feedback analysis and AI coding agents. Explore selected automation projects.',
+      'Try interactive case studies in churn prediction, customer feedback analysis and AI coding agents. Explore selected automation projects.',
     type: 'CollectionPage',
   },
   {
@@ -150,7 +149,6 @@ export const pages: Page[] = [
         {
           renewals: 'Customer Churn Prediction Backtest | DYE Case Study',
           feedback: 'AI Customer Feedback Analysis | DYE Case Study',
-          controls: 'Financial Reconciliation Automation | doyoueven.ai',
           repacted: 'rePACTed | Multi-Agent Orchestration for Claude Code',
         } as Record<string, string>
       )[p.id],

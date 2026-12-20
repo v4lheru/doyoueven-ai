@@ -8,6 +8,56 @@ import { calendar } from '@/data/links';
 import { useState } from 'react';
 import { sample, readiness, pilot } from '@/data/sample';
 
+const stock = [
+  ['Pots', 12, 12],
+  ['Trays', 8, 6],
+  ['Spades', 4, null],
+] as const;
+
+function StockExample() {
+  const [selected, select] = useState(1);
+  const [item, listed, counted] = stock[selected];
+  const matched = listed === counted;
+  return (
+    <div className="experiment stock-example">
+      <div className="lab-window ledger">
+        <div className="eyebrow">Sample inventory / Select an item</div>
+        <div className="ledger-picker">
+          {stock.map(([key], i) => (
+            <button key={key} aria-pressed={i === selected} onClick={() => select(i)}>
+              {key}
+            </button>
+          ))}
+        </div>
+        <div aria-live="polite">
+          <dl>
+            <div>
+              <dt>On the list</dt>
+              <dd>{listed}</dd>
+            </div>
+            <div>
+              <dt>Counted</dt>
+              <dd>{counted ?? 'Unknown'}</dd>
+            </div>
+          </dl>
+          <div className="ledger-decision" data-match={matched}>
+            <span className="eyebrow">
+              {item} / {matched ? 'Match' : 'Review'}
+            </span>
+            <div className="mt-2">
+              {counted === null
+                ? 'No count recorded. Ask a volunteer to check the shelf.'
+                : matched
+                  ? 'The counts agree. Move on to the next item.'
+                  : 'Two fewer trays than expected. Check whether any are in use before updating the list.'}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ReadinessCheck() {
   const [checked, setChecked] = useState(readiness.map(() => false));
   const next = checked.indexOf(false);
@@ -75,15 +125,29 @@ export default function AuditPage() {
               in upkeep. If rollout takes time, try a lower adoption rate.
             </p>
             <p>
-              In a finance workflow, a fast comparison still leaves someone to review exceptions. Our one to
-              two week audit checks that work, data access and risk before we recommend a pilot.
+              Our audit checks the time spent on exceptions, data access and risk before we recommend a pilot.
             </p>
-            <Link to="/case-studies/financial-reconciliation" className="text-link">
-              Try the finance example <ArrowUpRight size={17} />
+            <Link to="/services" className="text-link">
+              Explore workflow consulting <ArrowUpRight size={17} />
             </Link>
           </div>
         </section>
         <ReadinessCheck />
+        <section className="audit-plan" id="matching">
+          <div>
+            <div className="eyebrow text-blue">Fictional exercise / Data reconciliation</div>
+            <h2>What needs a second look?</h2>
+            <p>
+              Imagine a community garden counting its supplies. Select an item to compare the inventory list
+              with a volunteer’s count.
+            </p>
+            <p>
+              A blank count could mean nobody checked the shelf. Treating it as zero could trigger an
+              unnecessary order. When estimating time saved, leave room for someone to check cases like this.
+            </p>
+          </div>
+          <StockExample />
+        </section>
         <section className="block-space audit-report">
           <p className="eyebrow text-blue">Sample audit / Illustrative recommendations</p>
           <h2 className="display">

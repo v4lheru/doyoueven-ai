@@ -147,21 +147,6 @@
     ]
   },
   {
-    "id": "controls",
-    "title": "Financial reconciliation automation",
-    "category": "Data systems",
-    "headline": "Which changes need a second look before close?",
-    "summary": "See how a finance team checks billing changes against approvals and flags missing evidence. One reconciliation run processed over 34,000 rows in under two minutes.",
-    "story": "A technically correct change can still be missing its approval. Reviewers needed to find those cases in a large billing export.",
-    "build": "We built a Python process that compares billing changes with their supporting records. It produces a review file so finance can trace an exception back to the change and check the evidence.",
-    "value": "In one measured run, the reconciliation step processed over 34,000 rows in under two minutes. The timer excluded exporting the data and reviewing exceptions. Those steps still count when estimating the time saved at close.",
-    "tools": [
-      "Python",
-      "Reconciliation",
-      "Evaluation"
-    ]
-  },
-  {
     "id": "media",
     "title": "Media research platform",
     "category": "Applications",

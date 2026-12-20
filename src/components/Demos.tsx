@@ -240,65 +240,10 @@ function Handoff({ preview }: { preview: boolean }) {
     </div>
   );
 }
-const records = [
-  ['B-101', '$450', '$450', 'Matched', 'Keep the approval with this change for the audit trail.'],
-  [
-    'B-102',
-    '$950',
-    '$590',
-    'Amount mismatch',
-    'The change exceeds the approval by $360. Ask the owner to check the amount.',
-  ],
-  [
-    'B-103',
-    '$230',
-    'Missing',
-    'Check evidence',
-    'Look for a later approval before deciding whether to flag this change.',
-  ],
-];
-
-function Reconcile() {
-  const [selected, select] = useState(1);
-  const [id, billed, approved, status, reason] = records[selected];
-  return (
-    <div className="lab-window ledger">
-      <div className="eyebrow">Month end / Select a change</div>
-      <div className="ledger-picker">
-        {records.map(([key], i) => (
-          <button key={key} aria-pressed={i === selected} onClick={() => select(i)}>
-            {key}
-          </button>
-        ))}
-      </div>
-      <div aria-live="polite">
-        <dl>
-          <div>
-            <dt>Billing change</dt>
-            <dd>{billed}</dd>
-          </div>
-          <div>
-            <dt>Approval</dt>
-            <dd>{approved}</dd>
-          </div>
-        </dl>
-        <div className="ledger-decision" data-match={approved === billed}>
-          <span className="eyebrow">
-            {id} / {status}
-          </span>
-          <p>{reason}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function Demo({ id, preview = false }: { id: string; preview?: boolean }) {
   return (
     <div className={'experiment ' + id + (preview ? ' demo-cover' : '')} aria-hidden={preview || undefined}>
-      {id === 'controls' ? (
-        <Reconcile />
-      ) : id === 'renewals' ? (
+      {id === 'renewals' ? (
         <Backtest preview={preview} />
       ) : id === 'feedback' ? (
         <Digest preview={preview} />

@@ -567,7 +567,8 @@
 .case-dialog:focus {
   outline: none;
 }
-.experiment.controls {
+#matching { scroll-margin-top: 100px; }
+.experiment.stock-example {
   --glow: #7ba7fb;
   --light: #c1fff1;
   --shade: #3356dc;
