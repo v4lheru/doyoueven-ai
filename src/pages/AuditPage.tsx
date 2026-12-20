@@ -109,8 +109,8 @@ export default function AuditPage() {
           <div>
             <h2>How we calculate the return</h2>
             <p>
-              Multiply monthly runs by adoption and minutes saved, then divide by 60. At 400 runs, 75%
-              adoption and ten minutes saved, that frees up 50 hours a month.
+              Subtract the time left after automation from the time each run takes today. Multiply the
+              difference by monthly runs and the share you can automate, then divide by 60 to get hours saved.
             </p>
             <p>
               We value those hours at your hourly cost. Year one ROI divides the net value by the full cost of

@@ -18,25 +18,38 @@
   line-height: 1.04;
   margin: 18px 0 28px;
 }
-.roi-options {
+.roi-progress {
   display: flex;
   gap: 6px;
-  flex-wrap: wrap;
 }
-.roi-options button {
-  font-size: 14px;
-  border-radius: 25px;
-  padding: 8px 13px;
-  border: 1px solid var(--rule);
+.roi-progress i {
+  flex: 1;
+  height: 4px;
+  background: #e2e7f6;
+  border-radius: 6px;
 }
-.roi-options button[aria-pressed='true'] {
+.roi-progress .active {
   background: var(--cobalt);
-  color: white;
-  border-color: transparent;
+}
+.roi .roi-fields select {
+  flex: 0 0 54%;
+  max-width: 175px;
+  font-size: 16px;
+  font-family: inherit;
+  padding-inline: 6px;
+}
+#roi-step, #roi-result {
+  scroll-margin-top: 110px;
+}
+.roi-fields input {
+  min-width: 0;
+}
+.roi-fields input[aria-invalid='true'] {
+  border-color: #a42514;
 }
 .roi-fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 100%;
   gap: 17px;
   margin: 28px 0;
 }
@@ -44,6 +57,7 @@
   min-width: 0;
   font-size: 14px;
 }
+.roi-fields select,
 .roi-fields input {
   display: block;
   border-radius: 9px;
@@ -136,9 +150,5 @@
   }
   .roi-chart div {
     font-size: 11px;
-  }
-  .roi-options button {
-    font-size: 12px;
-    padding: 7px 9px;
   }
 }
