@@ -115,8 +115,7 @@ export default function AITrainingPage() {
               <div className="instructor-intro">
                 <p>
                   I’m a teaching assistant at Uprighted, where I help people learn prompt engineering and
-                  build AI workflows. In my workshops, you’ll bring a task from your own work and learn how to
-                  check the result yourself.
+                  build AI workflows. Through Synaptic Labs, I also taught AI in HubSpot’s student programs.
                 </p>
                 <Link className="text-link" to="/speaking#education">
                   Education and certifications <ArrowRight size={16} />

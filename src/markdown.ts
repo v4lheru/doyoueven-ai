@@ -123,6 +123,7 @@ function article(page: Page): string[] {
       ];
     case '/ai-training':
       return [
+        'Through Synaptic Labs, Uroš Pešić taught AI in HubSpot’s student programs.',
         'Choose a team workshop or an individual session. Work on an example you can safely share, check the output and write a playbook.',
         title('Your instructor — Uroš Pešić'),
         'Uroš leads the workshops and helps participants check AI outputs against a real task from their work.',
